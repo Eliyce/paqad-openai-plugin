@@ -1,0 +1,22 @@
+{
+  "name": "paqad-ai",
+  "version": "1.133.0",
+  "description": "Spec-driven development framework — AI agents that think before they type",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    },
+    "./cli": {
+      "import": "./dist/cli/index.js"
+    },
+    "./rule-scripts": {
+      "import": "./dist/rule-scripts/index.js"
+    }
+  },
+  "paqadEngines": {
+    "@huggingface/transformers": "4.3.2",
+    "openai": "7.62.0"
+  }
+}

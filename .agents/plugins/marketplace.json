@@ -1,0 +1,14 @@
+{
+  "name": "eliyce",
+  "plugins": [
+    {
+      "name": "paqad",
+      "source": "./",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "governance"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "paqad",
+  "version": "1.133.0",
+  "description": "Your team's rules, enforced at edit time, with evidence for every change.",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "paqad",
+        "shortDescription": "paqad for OpenAI Codex",
+        "websiteURL": "https://paqad.ai"
+      }
+    }
+  }
+}
