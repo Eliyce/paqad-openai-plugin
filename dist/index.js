@@ -115,6 +115,7 @@ import {
   PAQAD_BASH_TOOL_MATCHER,
   PAQAD_HANDBACK_TOOL_MATCHER,
   PAQAD_HOOK_EVENT_ORDER,
+  PAQAD_INTERRUPT_MATCHER,
   PAQAD_LIVE_HOOKS,
   PAQAD_MUTATING_TOOL_MATCHER,
   PAQAD_ONBOARDING_AGENT_MATCHER,
@@ -511,14 +512,14 @@ import {
   writeSkillIndexFromArtifacts,
   writeVerdictAgreement,
   writeVerificationEvidence
-} from "./chunk-RBQOAB6R.js";
-import "./chunk-7TY7HRY2.js";
-import "./chunk-DAZAYWXV.js";
-import "./chunk-REEHPLY7.js";
-import "./chunk-WDEA43GE.js";
-import "./chunk-MTQ7EYVG.js";
-import "./chunk-B3P6V3EN.js";
-import "./chunk-IWACPIOF.js";
+} from "./chunk-32ASX2QX.js";
+import "./chunk-FT6KZGCO.js";
+import "./chunk-ZFSVQ7X7.js";
+import "./chunk-JPLFTYPY.js";
+import "./chunk-ZRSYW7EM.js";
+import "./chunk-SIZDG4DZ.js";
+import "./chunk-QPNA224N.js";
+import "./chunk-ZD2MZCQI.js";
 import {
   EcosystemParserRegistry,
   StackIntrospector,
@@ -536,8 +537,8 @@ import {
   writeJsonPreservingTimestamp,
   writeOnboardingManifest,
   writeProjectProfile
-} from "./chunk-HN2LMFCU.js";
-import "./chunk-SPJWHSGG.js";
+} from "./chunk-F2N3CVVK.js";
+import "./chunk-DK3CQXEG.js";
 import {
   AGENT_ROLES,
   CONTEXT_LEVEL_BUDGETS,
@@ -545,18 +546,18 @@ import {
   ROLE_TOKEN_BUDGETS,
   resolveContextBudgetForModel,
   resolveContextBudgetForModelTier
-} from "./chunk-6FZG5FIS.js";
+} from "./chunk-EM5QN3A5.js";
 import {
   ADAPTER_TYPES
-} from "./chunk-ERHYWP35.js";
-import "./chunk-MCHBWFXR.js";
-import "./chunk-4KLVWY26.js";
-import "./chunk-IKB6FQ5T.js";
+} from "./chunk-266YW6K3.js";
+import "./chunk-RQFBFSMZ.js";
+import "./chunk-SK6DKHGM.js";
+import "./chunk-DYK27NLG.js";
 import {
   HEURISTIC_TOKENIZER_VERSION,
   clearTokenizerCache,
   getOrLoad
-} from "./chunk-DTKAHMBE.js";
+} from "./chunk-L7IDMSRD.js";
 import {
   CRITERION_STATUSES,
   DEFECT_PATTERN_SCHEMA_VERSION,
@@ -621,8 +622,8 @@ import {
   writeCompiledRules,
   writeModuleHealth,
   writeModuleHealthProfile
-} from "./chunk-S6UQBCVE.js";
-import "./chunk-KDBAZYCQ.js";
+} from "./chunk-63RVWIVQ.js";
+import "./chunk-DFT3FJ4U.js";
 import {
   AstChunker,
   CHUNKER_VERSION,
@@ -683,9 +684,9 @@ import {
   suggestPatternsForProject,
   toCrsCollectionId,
   validatePackAt
-} from "./chunk-QP76X6VX.js";
-import "./chunk-JO2IPAU2.js";
-import "./chunk-OJEFCP53.js";
+} from "./chunk-BZVXCRFN.js";
+import "./chunk-S36QLV67.js";
+import "./chunk-EOQTYPOS.js";
 import {
   FRAMEWORK_PACKAGE_MAP,
   buildDetectedStackProfile,
@@ -693,21 +694,21 @@ import {
   getLegacyCapabilities,
   getPrimaryStack,
   summarizeStack
-} from "./chunk-Y72M5GYY.js";
-import "./chunk-QJOPAZSX.js";
-import "./chunk-OUF7NPND.js";
-import "./chunk-ELCNLRJF.js";
-import "./chunk-ZAFS47DS.js";
-import "./chunk-5P3J3ND5.js";
-import "./chunk-XMYMD4LA.js";
-import "./chunk-CMK42U6O.js";
-import "./chunk-6LORUWAT.js";
-import "./chunk-6ZPCZ2MN.js";
-import "./chunk-3ZEPLBKD.js";
-import "./chunk-RMHKQXUK.js";
-import "./chunk-QH3IMCUP.js";
-import "./chunk-S55HOWV4.js";
-import "./chunk-TAMEF6BU.js";
+} from "./chunk-PZQMZ4LJ.js";
+import "./chunk-BAS5SDJI.js";
+import "./chunk-BXSPAZLW.js";
+import "./chunk-NLX7Z3ZU.js";
+import "./chunk-7XXWG735.js";
+import "./chunk-J3T445C3.js";
+import "./chunk-2NRPN2TS.js";
+import "./chunk-GJCIWUQ6.js";
+import "./chunk-4TUSAFTY.js";
+import "./chunk-ZWGZQSD3.js";
+import "./chunk-CXHOMH7K.js";
+import "./chunk-H4TGEMIS.js";
+import "./chunk-5NAF4G42.js";
+import "./chunk-M4JBL7DK.js";
+import "./chunk-ROJA7JDP.js";
 import {
   ALWAYS_LABEL,
   DECISION_AUDIT_EVENTS,
@@ -731,12 +732,15 @@ import {
   MAX_QUESTION_ENTRIES,
   NO_STANDING_ANSWER_CATEGORIES,
   PRIVATE_ANSWER_CATEGORIES,
+  REVIEW_STATES,
   STANDING_FILE_UNREADABLE,
   WRITE_IN_REFUSED_ON_STORE_SHAPE,
   addStandingAnswer,
   addWriteInOption,
   answerPendingDecision,
+  answerReusable,
   appendDecisionAuditEvent,
+  assertAiMayAnswer,
   assertAlwaysAllowed,
   assertContractDecisionId,
   assertEarlierCheckDone,
@@ -761,6 +765,7 @@ import {
   foldQuestionText,
   formatCreateOutput,
   isContractDecisionId,
+  isDecidedBy,
   isDecisionPacket,
   isStandingFileReadable,
   isStrictDecisionId,
@@ -777,17 +782,20 @@ import {
   readDecisionAuditEvents,
   readEarlierAnswers,
   readEarlierMethod,
+  readPendingContractPacket,
   removeStandingAnswer,
   resolvePendingDecision,
   scoreDecisionOptionOverlap,
   suggestEarlierAnswer,
   titleCheckFor,
   toDecisionRecord,
-  validateDecisionPacket
-} from "./chunk-YYQJIUGJ.js";
-import "./chunk-5SB4YTFK.js";
-import "./chunk-7QSLW3AK.js";
-import "./chunk-U6YQ4XBT.js";
+  validateDecisionPacket,
+  writePendingContractPacket,
+  writeResolvedContractPacket
+} from "./chunk-GIJJJ2W4.js";
+import "./chunk-PNO4PFM3.js";
+import "./chunk-Z3GKI4UC.js";
+import "./chunk-G3L4Y7SZ.js";
 import {
   ACTIVE_CAPABILITIES,
   CAPABILITIES,
@@ -797,8 +805,8 @@ import {
   STACK_CAPABILITIES_MAP,
   isStack,
   validateCapabilitiesForStack
-} from "./chunk-HDUU4EDE.js";
-import "./chunk-PYDVHE4G.js";
+} from "./chunk-SQKS6G34.js";
+import "./chunk-YOEJRROL.js";
 import {
   HUD_COST_CACHE_SUFFIX,
   HUD_HEARTBEAT_SUFFIX,
@@ -812,17 +820,17 @@ import {
   hudVerdictPath,
   safeSessionId,
   writeFileAtomic
-} from "./chunk-DG47UECF.js";
-import "./chunk-YK6D5OG5.js";
-import "./chunk-LBIFE7TH.js";
-import "./chunk-TC6DHTMT.js";
-import "./chunk-VAP3AZPY.js";
-import "./chunk-X4FRGXZ2.js";
-import "./chunk-EWSUQW5Z.js";
-import "./chunk-JRBUHAMV.js";
-import "./chunk-DJHCSAW2.js";
-import "./chunk-U3BSQOHM.js";
-import "./chunk-EYAL66CU.js";
+} from "./chunk-CMZQJIEB.js";
+import "./chunk-2LUWFL2L.js";
+import "./chunk-LXMWETDG.js";
+import "./chunk-F7P3IXFB.js";
+import "./chunk-M4VUC7ZQ.js";
+import "./chunk-7Q7CAMLS.js";
+import "./chunk-XDQSKQ4S.js";
+import "./chunk-IJGQZFC3.js";
+import "./chunk-AOQPGSR4.js";
+import "./chunk-RKPWUQYL.js";
+import "./chunk-FHFIROHD.js";
 import {
   ANALYTICS_DECISION_PATH,
   ANALYTICS_PROVIDERS,
@@ -863,7 +871,7 @@ import {
   skillMetadataDeprecations,
   splitSkillFrontmatter,
   toLoadedSkill
-} from "./chunk-WMWFHFRW.js";
+} from "./chunk-FUYR3466.js";
 import {
   CancelledError,
   DecisionPacketCorruptError,
@@ -900,10 +908,10 @@ import {
   setEngineLogger,
   toEngineError,
   writeProjectSecret
-} from "./chunk-6AOFIYRV.js";
-import "./chunk-IIA7LV3W.js";
-import "./chunk-AQVUQC5D.js";
-import "./chunk-A4RG3MZP.js";
+} from "./chunk-7S67ICQC.js";
+import "./chunk-JHNXF3Q2.js";
+import "./chunk-E5CHP6L3.js";
+import "./chunk-5TYETIDF.js";
 import {
   COMPLEXITY_LEVELS,
   LANES,
@@ -911,30 +919,30 @@ import {
   RISK_LEVELS,
   SchemaValidator,
   selectLane
-} from "./chunk-IUO3DG75.js";
-import "./chunk-PNIKFPIG.js";
-import "./chunk-W4STXZAS.js";
+} from "./chunk-JLKMQSTU.js";
+import "./chunk-MOP3GRA2.js";
+import "./chunk-NEHBGWHK.js";
 import {
   findPackageRoot,
   getPackageRoot,
   getRuntimeRoot,
   getRuntimeTemplatesRoot
-} from "./chunk-MQ3NCZLR.js";
-import "./chunk-JCKVCJWN.js";
-import "./chunk-DCXI54PW.js";
-import "./chunk-QUAFYZKS.js";
-import "./chunk-DBYPXUR6.js";
-import "./chunk-RI6GLZML.js";
+} from "./chunk-6TPME3FF.js";
+import "./chunk-WREUBNLW.js";
+import "./chunk-X6LTYNW4.js";
+import "./chunk-YYYZFR4S.js";
+import "./chunk-RVKG3RT7.js";
+import "./chunk-JQ4JKS7N.js";
 import {
   deriveSlug,
   isSlugSafe
-} from "./chunk-67Y3GIWC.js";
-import "./chunk-CHKUF7O2.js";
+} from "./chunk-Y2N5CHJ2.js";
+import "./chunk-MGZHSGCH.js";
 import {
   PATHS,
   REGISTRIES
-} from "./chunk-7Q6EAGLN.js";
-import "./chunk-ALT4ZLQ4.js";
+} from "./chunk-NACMWU6D.js";
+import "./chunk-PDIDASFF.js";
 export {
   ACTIVE_CAPABILITIES,
   ACTIVE_CAPABILITY_ORDER,
@@ -1126,6 +1134,7 @@ export {
   PAQAD_BASH_TOOL_MATCHER,
   PAQAD_HANDBACK_TOOL_MATCHER,
   PAQAD_HOOK_EVENT_ORDER,
+  PAQAD_INTERRUPT_MATCHER,
   PAQAD_LIVE_HOOKS,
   PAQAD_MUTATING_TOOL_MATCHER,
   PAQAD_ONBOARDING_AGENT_MATCHER,
@@ -1183,6 +1192,7 @@ export {
   REVERSIBILITY_LEVELS,
   REVIEW_DIMENSIONS,
   REVIEW_MODES,
+  REVIEW_STATES,
   REVIEW_TIERS,
   RISK_LEVELS,
   ROLE_TOKEN_BUDGETS,
@@ -1297,6 +1307,7 @@ export {
   analyticsFeatureDir,
   analyticsIndexPath,
   answerPendingDecision,
+  answerReusable,
   appendAttachmentEvent,
   appendAuditLog,
   appendAuditLogFailure,
@@ -1311,6 +1322,7 @@ export {
   assembleDecisionEvidence,
   assembleIntelligence,
   assertActiveCapability,
+  assertAiMayAnswer,
   assertAlwaysAllowed,
   assertComplianceSummaryInvariants,
   assertContractDecisionId,
@@ -1560,6 +1572,7 @@ export {
   isCompiledRulesStale,
   isContractDecisionId,
   isCreateArtifactAsk,
+  isDecidedBy,
   isDecisionPacket,
   isEmbeddingBacklogOverflow,
   isEmbeddingProviderError,
@@ -1642,6 +1655,7 @@ export {
   readHudVerdict,
   readJsonIfExists,
   readModuleHealth,
+  readPendingContractPacket,
   readProjectSecrets,
   readSchemaMarker,
   readSchemaMarkerSync,
@@ -1775,9 +1789,11 @@ export {
   writeModuleHealthProfile,
   writeModuleMap,
   writeOnboardingManifest,
+  writePendingContractPacket,
   writePlanVsActual,
   writeProjectProfile,
   writeProjectSecret,
+  writeResolvedContractPacket,
   writeSchemaMarker,
   writeSchemaMarkerSync,
   writeSkillIndex,

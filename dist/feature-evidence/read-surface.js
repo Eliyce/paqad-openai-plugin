@@ -1,33 +1,33 @@
 import { createRequire as __paqadCreateRequire } from 'module'; const require = __paqadCreateRequire(import.meta.url);
 import {
   HEARTBEAT_JSON_SCHEMA
-} from "../chunk-MTQ7EYVG.js";
+} from "../chunk-SIZDG4DZ.js";
 import {
   STAGE_EVIDENCE_SCHEMA,
   STAGE_EVIDENCE_SCHEMA_V1,
   STAGE_EVIDENCE_SCHEMA_V2
-} from "../chunk-VAP3AZPY.js";
-import "../chunk-EWSUQW5Z.js";
-import "../chunk-JRBUHAMV.js";
+} from "../chunk-M4VUC7ZQ.js";
+import "../chunk-XDQSKQ4S.js";
+import "../chunk-IJGQZFC3.js";
 import {
   COST_RECORD_SCHEMA,
   ESTIMATE_SCHEMA,
   FEATURE_SCHEMA
-} from "../chunk-EYAL66CU.js";
-import "../chunk-AQVUQC5D.js";
-import "../chunk-A4RG3MZP.js";
-import "../chunk-IUO3DG75.js";
-import "../chunk-PNIKFPIG.js";
-import "../chunk-W4STXZAS.js";
-import "../chunk-JCKVCJWN.js";
-import "../chunk-DCXI54PW.js";
-import "../chunk-QUAFYZKS.js";
-import "../chunk-67Y3GIWC.js";
-import "../chunk-CHKUF7O2.js";
-import "../chunk-7Q6EAGLN.js";
+} from "../chunk-FHFIROHD.js";
+import "../chunk-E5CHP6L3.js";
+import "../chunk-5TYETIDF.js";
+import "../chunk-JLKMQSTU.js";
+import "../chunk-MOP3GRA2.js";
+import "../chunk-NEHBGWHK.js";
+import "../chunk-WREUBNLW.js";
+import "../chunk-X6LTYNW4.js";
+import "../chunk-YYYZFR4S.js";
+import "../chunk-Y2N5CHJ2.js";
+import "../chunk-MGZHSGCH.js";
+import "../chunk-NACMWU6D.js";
 import {
   init_esm_shims
-} from "../chunk-ALT4ZLQ4.js";
+} from "../chunk-PDIDASFF.js";
 
 // src/feature-evidence/read-surface.ts
 init_esm_shims();
@@ -223,6 +223,58 @@ function rows(keys) {
     }
   };
 }
+var pendingDecision = {
+  type: "object",
+  required: needs()([
+    "id",
+    "category",
+    "question",
+    "at",
+    "file",
+    "lowest",
+    "score_state",
+    "waits",
+    "readable"
+  ]),
+  properties: {
+    id: text,
+    category: text,
+    question: text,
+    at: text,
+    file: text,
+    lowest: nullableNum,
+    score_state: { type: "string", enum: ["rated", "unrated", "mismatch"] },
+    waits: nullableText,
+    readable: flag
+  }
+};
+var resolvedDecision = {
+  type: "object",
+  required: needs()([
+    "id",
+    "question",
+    "chosen",
+    "who",
+    "at",
+    "lowest",
+    "score_state",
+    "review",
+    "file",
+    "readable"
+  ]),
+  properties: {
+    id: text,
+    question: text,
+    chosen: text,
+    who: { type: "string", enum: ["ai", "human", "recorded"] },
+    at: text,
+    lowest: nullableNum,
+    score_state: { type: "string", enum: ["rated", "unrated", "mismatch"] },
+    review: nullableText,
+    file: text,
+    readable: flag
+  }
+};
 var table = {
   type: "object",
   required: needs()([
@@ -811,6 +863,11 @@ var usageStop = {
     auto_resume: flag
   }
 };
+var interrupt = {
+  type: "object",
+  required: needs()(["change", "stage", "stopped_at"]),
+  properties: { change: text, stage: text, stopped_at: text }
+};
 var estimateFigures = {
   type: "object",
   required: needs()(["wall_ms", "tokens", "usd"]),
@@ -1049,10 +1106,17 @@ var HUD_SNAPSHOT_JSON_SCHEMA = {
     }),
     decisions: {
       type: "object",
-      required: needs()(["pending", "resolved"]),
+      required: needs()([
+        "pending",
+        "resolved",
+        "resolved_rows",
+        "elsewhere"
+      ]),
       properties: {
-        pending: rows(["id", "category", "question"]),
-        resolved: num
+        pending: { type: "array", items: pendingDecision },
+        resolved: num,
+        resolved_rows: { type: "array", items: resolvedDecision },
+        elsewhere: num
       }
     },
     questions: orNull({
@@ -1136,6 +1200,7 @@ var HUD_SNAPSHOT_JSON_SCHEMA = {
     ledger_note: optionalText,
     closed_change: { ...closedChange, nullable: true },
     usage_stop: { ...usageStop, nullable: true },
+    interrupt: { ...interrupt, nullable: true },
     estimate: { ...estimate, nullable: true }
   }
 };

@@ -1,6 +1,7 @@
-> **paqad for OpenAI Codex: trust its hooks.** After you install paqad, and again after a release
-> that changes a hook, open `/hooks` in Codex CLI (or Settings > Hooks in the Codex app) and trust paqad's
-> hooks. Until you do, paqad is installed but not enforcing anything. Each release says whether hooks changed.
+> **paqad for OpenAI Codex: trust its hooks.** After you install paqad, and again after every paqad release
+> (Codex checks the whole plugin folder, so it asks also when no hook changed), open `/hooks` in Codex CLI (or
+> Settings > Hooks in the Codex app) and trust paqad's hooks. Until you do, paqad is installed but not enforcing anything.
+> Each release says whether hooks changed.
 > paqad needs Codex 0.147.0 or later.
 
 <div align="center">
@@ -700,7 +701,8 @@ MIT License · [npm](https://npmjs.com/package/paqad-ai) · [Website](https://pa
 
 ## Trust paqad once for a whole team (Codex)
 
-Codex asks each developer to trust a plugin's hooks, and again only when a release changes a hook or a script a hook runs.
+Codex asks each developer to trust paqad's hooks, and again after every paqad release, because it checks the whole plugin folder.
+Until a developer trusts them, paqad is installed but not enforcing anything.
 An admin can skip that step by declaring paqad's hooks as managed hooks. Codex marks managed hooks as trusted by policy, and
 developers can't turn them off in the hook browser.
 
