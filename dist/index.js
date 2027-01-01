@@ -43,11 +43,9 @@ import {
   ContradictionDetector,
   CursorAdapter,
   DECISION_ASK_THRESHOLDS,
-  DEFAULT_AGENT_NAMING,
   DEFAULT_ANALYTICS_STRICTNESS,
   DEFAULT_BOUNDARY_REPORT_PATH,
   DEFAULT_GATE_CODES,
-  DEFAULT_HOOK_ADAPTER,
   DEFAULT_OBLIGATION_INDEX_PATH,
   DEFAULT_PREDICTIVE_CACHE_OPTIONS,
   DEFAULT_REBUILD_CACHE_MAX_SIZE,
@@ -85,7 +83,6 @@ import {
   GeminiCliAdapter,
   GithubCopilotAdapter,
   HEALTH_CHECK_STATUSES,
-  HOOK_COVERAGE_MATRIX,
   HOOK_EXIT_CODES,
   HOOK_TRIGGERS,
   HUD_REFRESH_VERBS,
@@ -104,28 +101,9 @@ import {
   McpConfigManager,
   McpServerRegistry,
   ModuleDocsStructureGate,
-  NATIVE_HOOK_EVENTS,
   NO_VERDICT_RECORD,
-  OPENAI_PLUGIN_HOST,
-  OPENAI_PLUGIN_RUNTIME_ROOT,
   OnboardingOrchestrator,
-  PAQAD_AGENT_TOOL_MATCHER,
-  PAQAD_ANY_SUBAGENT_MATCHER,
-  PAQAD_AUTO_RESUME_MATCHER,
-  PAQAD_BASH_TOOL_MATCHER,
-  PAQAD_HANDBACK_TOOL_MATCHER,
-  PAQAD_HOOK_EVENT_ORDER,
-  PAQAD_INTERRUPT_MATCHER,
-  PAQAD_LIVE_HOOKS,
-  PAQAD_MUTATING_TOOL_MATCHER,
-  PAQAD_ONBOARDING_AGENT_MATCHER,
-  PAQAD_RUNTIME_PREFIX,
   PAQAD_SCHEMA_VERSION,
-  PAQAD_SKILL_READ_MATCHER,
-  PAQAD_STAGE_AGENT_MATCHER,
-  PAQAD_STAGE_HELPER_MATCHER,
-  PAQAD_SUBAGENT_START_MATCHER,
-  PAQAD_USAGE_LIMIT_MATCHER,
   PDF_PAGE_CAP,
   PENTEST_EFFORTS,
   PENTEST_FINDING_STATUSES,
@@ -137,8 +115,6 @@ import {
   PENTEST_WORKFLOWS,
   PIPELINE_PHASES,
   PLACEHOLDER_DESIGN_TOKENS,
-  PLUGIN_RUNTIME_ROOT,
-  PLUGIN_SESSION_START_HOOK,
   ParallelExecutor,
   PatternCli,
   PatternRecorder,
@@ -173,6 +149,7 @@ import {
   SPEC_REVIEW_SCHEMA_VERSION,
   STABILITY_LEVELS,
   STACK_ECOSYSTEMS,
+  STAGES_DONE,
   STRUCTURED_TEST_FORMATS,
   SUPPORTED_CAPABILITIES,
   SUPPORTED_DOMAINS,
@@ -229,6 +206,7 @@ import {
   analyticsEventDocPath,
   analyticsFeatureDir,
   analyticsIndexPath,
+  answerQuestion,
   appendAttachmentEvent,
   appendAuditLog,
   appendAuditLogFailure,
@@ -250,7 +228,6 @@ import {
   buildAnalyticsIndex,
   buildApiDocContext,
   buildBoundaryReport,
-  buildCodexPluginHookChain,
   buildCompactArtifact,
   buildControlLayerAudit,
   buildCoverageOverlay,
@@ -262,12 +239,10 @@ import {
   buildDriftDeltaReasoningPayload,
   buildErrorCatalogContext,
   buildEventDoc,
-  buildHostHookChain,
   buildHudSnapshot,
   buildIntegrationDocContext,
   buildModuleScaffoldContext,
   buildPatternAdvisories,
-  buildPluginHookChain,
   buildReasoningInputPayload,
   buildRecordEvents,
   buildRegistryContext,
@@ -284,7 +259,6 @@ import {
   buildVerificationDeltaReasoningPayload,
   buildVerificationEvidence,
   buildVerificationGateDeltaPayload,
-  capabilityGateCommand,
   checkAndMigrateSchema,
   checkSchemaCompatibility,
   checkSpecCompliance,
@@ -300,7 +274,6 @@ import {
   compareConsumerCompatibility,
   compareDefects,
   compileOnboardingRules,
-  completionRecordCommand,
   computeAcTestMapping,
   computeDeliveryPlan,
   computeDelta,
@@ -359,7 +332,6 @@ import {
   findTouchedFilePaths,
   formatAgentContextWarnings,
   formatVerdictSummary,
-  frameworkHomeAbsolute,
   frameworkSymlinkType,
   gapStages,
   gateCatalogEntry,
@@ -380,10 +352,8 @@ import {
   getServersForStack,
   getStackPromptChoices,
   groupBySlug,
-  hasPreMutationBlock,
   hashRelevantInputs,
   hashSourceFiles,
-  hookCommand,
   hudEstimateOf,
   hudOnboarding,
   hudReview,
@@ -399,7 +369,6 @@ import {
   isEnoentError,
   isHudRefreshVerb,
   isIndexAttachmentFailure,
-  isLiveHookCapable,
   isManageableActiveCapability,
   isRunningUnderPlugin,
   isUnderPluginPath,
@@ -417,6 +386,7 @@ import {
   normalizeActiveCapabilities,
   normalizeEngineVersion,
   normalizeEventSlug,
+  openQuestion,
   parseAttachment,
   parseSecretMatches,
   parseSuspiciousRoutes,
@@ -440,11 +410,9 @@ import {
   registerCollection,
   reloadLoggingConfig,
   removeActiveCapability,
-  renderHookCommand,
   renderReconnectReport,
   renderStackConfirmationSummary,
   renderVitestSkeleton,
-  rendersFullHookChain,
   resetGeneratingEntries,
   resolveActiveLineage,
   resolveAnalyticsStrictness,
@@ -479,7 +447,6 @@ import {
   specIndexPath,
   specReportPath,
   specReviewPath,
-  stageAgentMatchers,
   summarizeCommandAvailability,
   syncAnalyticsDocs,
   toEphemeralCollectionId,
@@ -494,7 +461,6 @@ import {
   validateUserFlow,
   verdictSessionId,
   verifyFullSuite,
-  windowsPluginCommand,
   withSchemaMigrationLock,
   withoutRemovedRetiredFiles,
   workIsDone,
@@ -512,14 +478,15 @@ import {
   writeSkillIndexFromArtifacts,
   writeVerdictAgreement,
   writeVerificationEvidence
-} from "./chunk-32ASX2QX.js";
-import "./chunk-FT6KZGCO.js";
-import "./chunk-ZFSVQ7X7.js";
-import "./chunk-JPLFTYPY.js";
+} from "./chunk-UVR6JWF5.js";
+import "./chunk-CVEPEIAG.js";
+import "./chunk-SEBVUBR6.js";
 import "./chunk-ZRSYW7EM.js";
 import "./chunk-SIZDG4DZ.js";
-import "./chunk-QPNA224N.js";
-import "./chunk-ZD2MZCQI.js";
+import "./chunk-FPEFCO65.js";
+import "./chunk-CM2555RO.js";
+import "./chunk-KONXSQ5K.js";
+import "./chunk-7TVXSXHJ.js";
 import {
   EcosystemParserRegistry,
   StackIntrospector,
@@ -537,7 +504,7 @@ import {
   writeJsonPreservingTimestamp,
   writeOnboardingManifest,
   writeProjectProfile
-} from "./chunk-F2N3CVVK.js";
+} from "./chunk-FMDJ5QCN.js";
 import "./chunk-DK3CQXEG.js";
 import {
   AGENT_ROLES,
@@ -546,13 +513,14 @@ import {
   ROLE_TOKEN_BUDGETS,
   resolveContextBudgetForModel,
   resolveContextBudgetForModelTier
-} from "./chunk-EM5QN3A5.js";
+} from "./chunk-ZZHK22UO.js";
+import "./chunk-ER52CZAN.js";
 import {
   ADAPTER_TYPES
 } from "./chunk-266YW6K3.js";
-import "./chunk-RQFBFSMZ.js";
+import "./chunk-XMY2VBLP.js";
 import "./chunk-SK6DKHGM.js";
-import "./chunk-DYK27NLG.js";
+import "./chunk-WZE4S3OF.js";
 import {
   HEURISTIC_TOKENIZER_VERSION,
   clearTokenizerCache,
@@ -622,8 +590,7 @@ import {
   writeCompiledRules,
   writeModuleHealth,
   writeModuleHealthProfile
-} from "./chunk-63RVWIVQ.js";
-import "./chunk-DFT3FJ4U.js";
+} from "./chunk-SOU7BFWB.js";
 import {
   AstChunker,
   CHUNKER_VERSION,
@@ -684,9 +651,10 @@ import {
   suggestPatternsForProject,
   toCrsCollectionId,
   validatePackAt
-} from "./chunk-BZVXCRFN.js";
-import "./chunk-S36QLV67.js";
+} from "./chunk-LGMOYUA6.js";
+import "./chunk-EYGHQ6A7.js";
 import "./chunk-EOQTYPOS.js";
+import "./chunk-ZK6JEM2D.js";
 import {
   FRAMEWORK_PACKAGE_MAP,
   buildDetectedStackProfile,
@@ -694,21 +662,21 @@ import {
   getLegacyCapabilities,
   getPrimaryStack,
   summarizeStack
-} from "./chunk-PZQMZ4LJ.js";
+} from "./chunk-HYIZXKTE.js";
 import "./chunk-BAS5SDJI.js";
 import "./chunk-BXSPAZLW.js";
 import "./chunk-NLX7Z3ZU.js";
 import "./chunk-7XXWG735.js";
-import "./chunk-J3T445C3.js";
-import "./chunk-2NRPN2TS.js";
+import "./chunk-YL63IXDG.js";
+import "./chunk-OVIKPURL.js";
 import "./chunk-GJCIWUQ6.js";
-import "./chunk-4TUSAFTY.js";
+import "./chunk-YBQ2I74D.js";
 import "./chunk-ZWGZQSD3.js";
-import "./chunk-CXHOMH7K.js";
-import "./chunk-H4TGEMIS.js";
-import "./chunk-5NAF4G42.js";
-import "./chunk-M4JBL7DK.js";
-import "./chunk-ROJA7JDP.js";
+import "./chunk-IJQJMKTP.js";
+import "./chunk-OH5GVPPV.js";
+import "./chunk-QOUHDXNV.js";
+import "./chunk-MMKZHFPD.js";
+import "./chunk-43I3RSUC.js";
 import {
   ALWAYS_LABEL,
   DECISION_AUDIT_EVENTS,
@@ -718,6 +686,8 @@ import {
   DECISION_INTENTS,
   DECISION_PAUSE_EVENT_TYPES,
   DECISION_STATUSES,
+  DEFAULT_AGENT_NAMING,
+  DEFAULT_HOOK_ADAPTER,
   DecisionCapExceededError,
   DecisionStore,
   EARLIER_LIMIT,
@@ -727,16 +697,40 @@ import {
   EARLIER_SCORE_FLOOR,
   EARLIER_TITLE_LIMIT,
   EARLIER_TITLE_MAX_CHARS,
+  EARLY_REASON_MISSING,
+  HOOK_COVERAGE_MATRIX,
   MAX_ALWAYS_OPTIONS,
   MAX_PENDING_DECISIONS,
   MAX_QUESTION_ENTRIES,
+  NATIVE_HOOK_EVENTS,
   NO_STANDING_ANSWER_CATEGORIES,
+  OPENAI_PLUGIN_HOST,
+  OPENAI_PLUGIN_RUNTIME_ROOT,
+  PAQAD_AGENT_TOOL_MATCHER,
+  PAQAD_ANY_SUBAGENT_MATCHER,
+  PAQAD_AUTO_RESUME_MATCHER,
+  PAQAD_BASH_TOOL_MATCHER,
+  PAQAD_HANDBACK_TOOL_MATCHER,
+  PAQAD_HOOK_EVENT_ORDER,
+  PAQAD_INTERRUPT_MATCHER,
+  PAQAD_LIVE_HOOKS,
+  PAQAD_MUTATING_TOOL_MATCHER,
+  PAQAD_ONBOARDING_AGENT_MATCHER,
+  PAQAD_RUNTIME_PREFIX,
+  PAQAD_SKILL_READ_MATCHER,
+  PAQAD_STAGE_AGENT_MATCHER,
+  PAQAD_STAGE_HELPER_MATCHER,
+  PAQAD_SUBAGENT_START_MATCHER,
+  PAQAD_USAGE_LIMIT_MATCHER,
+  PLUGIN_RUNTIME_ROOT,
+  PLUGIN_SESSION_START_HOOK,
   PRIVATE_ANSWER_CATEGORIES,
   REVIEW_STATES,
   STANDING_FILE_UNREADABLE,
   WRITE_IN_REFUSED_ON_STORE_SHAPE,
   addStandingAnswer,
   addWriteInOption,
+  alreadyAnsweredMessage,
   answerPendingDecision,
   answerReusable,
   appendDecisionAuditEvent,
@@ -744,10 +738,16 @@ import {
   assertAlwaysAllowed,
   assertContractDecisionId,
   assertEarlierCheckDone,
+  assertMayAnswer,
   assertNotStageAgent,
+  buildCodexPluginHookChain,
+  buildHostHookChain,
+  buildPluginHookChain,
   buildQuestionBlock,
   buildRepoStateSignature,
+  capabilityGateCommand,
   checkDecision,
+  completionRecordCommand,
   computeDecisionFingerprint,
   createPendingDecision,
   decisionCapExceededEvent,
@@ -764,9 +764,13 @@ import {
   findStandingAnswer,
   foldQuestionText,
   formatCreateOutput,
+  frameworkHomeAbsolute,
+  hasPreMutationBlock,
+  hookCommand,
   isContractDecisionId,
   isDecidedBy,
   isDecisionPacket,
+  isLiveHookCapable,
   isStandingFileReadable,
   isStrictDecisionId,
   journeyAnswerReusable,
@@ -784,17 +788,22 @@ import {
   readEarlierMethod,
   readPendingContractPacket,
   removeStandingAnswer,
+  renderHookCommand,
+  rendersFullHookChain,
   resolvePendingDecision,
   scoreDecisionOptionOverlap,
+  shellArg,
+  stageAgentMatchers,
   suggestEarlierAnswer,
   titleCheckFor,
   toDecisionRecord,
   validateDecisionPacket,
+  windowsPluginCommand,
   writePendingContractPacket,
   writeResolvedContractPacket
-} from "./chunk-GIJJJ2W4.js";
-import "./chunk-PNO4PFM3.js";
+} from "./chunk-Z7NG3ORI.js";
 import "./chunk-Z3GKI4UC.js";
+import "./chunk-PNO4PFM3.js";
 import "./chunk-G3L4Y7SZ.js";
 import {
   ACTIVE_CAPABILITIES,
@@ -805,7 +814,7 @@ import {
   STACK_CAPABILITIES_MAP,
   isStack,
   validateCapabilitiesForStack
-} from "./chunk-SQKS6G34.js";
+} from "./chunk-DWTGLVBD.js";
 import "./chunk-YOEJRROL.js";
 import {
   HUD_COST_CACHE_SUFFIX,
@@ -823,14 +832,14 @@ import {
 } from "./chunk-CMZQJIEB.js";
 import "./chunk-2LUWFL2L.js";
 import "./chunk-LXMWETDG.js";
-import "./chunk-F7P3IXFB.js";
-import "./chunk-M4VUC7ZQ.js";
+import "./chunk-6YEMWIGA.js";
+import "./chunk-XLTEZBGY.js";
 import "./chunk-7Q7CAMLS.js";
 import "./chunk-XDQSKQ4S.js";
 import "./chunk-IJGQZFC3.js";
 import "./chunk-AOQPGSR4.js";
-import "./chunk-RKPWUQYL.js";
-import "./chunk-FHFIROHD.js";
+import "./chunk-36YC4F3T.js";
+import "./chunk-DSHVHBCW.js";
 import {
   ANALYTICS_DECISION_PATH,
   ANALYTICS_PROVIDERS,
@@ -871,7 +880,7 @@ import {
   skillMetadataDeprecations,
   splitSkillFrontmatter,
   toLoadedSkill
-} from "./chunk-FUYR3466.js";
+} from "./chunk-VKVS4W2R.js";
 import {
   CancelledError,
   DecisionPacketCorruptError,
@@ -908,7 +917,7 @@ import {
   setEngineLogger,
   toEngineError,
   writeProjectSecret
-} from "./chunk-7S67ICQC.js";
+} from "./chunk-CZ7VYN4P.js";
 import "./chunk-JHNXF3Q2.js";
 import "./chunk-E5CHP6L3.js";
 import "./chunk-5TYETIDF.js";
@@ -919,7 +928,7 @@ import {
   RISK_LEVELS,
   SchemaValidator,
   selectLane
-} from "./chunk-JLKMQSTU.js";
+} from "./chunk-IPJ5DASU.js";
 import "./chunk-MOP3GRA2.js";
 import "./chunk-NEHBGWHK.js";
 import {
@@ -931,12 +940,12 @@ import {
 import "./chunk-WREUBNLW.js";
 import "./chunk-X6LTYNW4.js";
 import "./chunk-YYYZFR4S.js";
-import "./chunk-RVKG3RT7.js";
-import "./chunk-JQ4JKS7N.js";
+import "./chunk-QIG7IVEX.js";
+import "./chunk-KCKBSNXX.js";
 import {
   deriveSlug,
   isSlugSafe
-} from "./chunk-Y2N5CHJ2.js";
+} from "./chunk-AC2IOJRH.js";
 import "./chunk-MGZHSGCH.js";
 import {
   PATHS,
@@ -1062,6 +1071,7 @@ export {
   EARLIER_SCORE_FLOOR,
   EARLIER_TITLE_LIMIT,
   EARLIER_TITLE_MAX_CHARS,
+  EARLY_REASON_MISSING,
   EMBEDDING_PROVIDER_NAMES,
   ENGINE_ERROR_CODES,
   ESCALATION_MODES,
@@ -1227,6 +1237,7 @@ export {
   STACKS,
   STACK_CAPABILITIES_MAP,
   STACK_ECOSYSTEMS,
+  STAGES_DONE,
   STANDING_FILE_UNREADABLE,
   STRUCTURED_TEST_FORMATS,
   SUPPORTED_CAPABILITIES,
@@ -1303,10 +1314,12 @@ export {
   addActiveCapability,
   addStandingAnswer,
   addWriteInOption,
+  alreadyAnsweredMessage,
   analyticsEventDocPath,
   analyticsFeatureDir,
   analyticsIndexPath,
   answerPendingDecision,
+  answerQuestion,
   answerReusable,
   appendAttachmentEvent,
   appendAuditLog,
@@ -1327,6 +1340,7 @@ export {
   assertComplianceSummaryInvariants,
   assertContractDecisionId,
   assertEarlierCheckDone,
+  assertMayAnswer,
   assertNotStageAgent,
   assertSafeCloneSource,
   attachSpecDefectsToObligations,
@@ -1627,6 +1641,7 @@ export {
   normalizeDecisionQuestion,
   normalizeEngineVersion,
   normalizeEventSlug,
+  openQuestion,
   packetHoldsChange,
   parseAttachment,
   parseSecretMatches,
@@ -1728,6 +1743,7 @@ export {
   selectViableDecisionOptions,
   serializeModuleMap,
   setEngineLogger,
+  shellArg,
   shouldSkipLlm,
   skillDeclaresRequestRouting,
   skillMetadataDeprecationLine,

@@ -6,23 +6,23 @@ import {
   STAGE_EVIDENCE_SCHEMA,
   STAGE_EVIDENCE_SCHEMA_V1,
   STAGE_EVIDENCE_SCHEMA_V2
-} from "../chunk-M4VUC7ZQ.js";
+} from "../chunk-XLTEZBGY.js";
 import "../chunk-XDQSKQ4S.js";
 import "../chunk-IJGQZFC3.js";
 import {
   COST_RECORD_SCHEMA,
   ESTIMATE_SCHEMA,
   FEATURE_SCHEMA
-} from "../chunk-FHFIROHD.js";
+} from "../chunk-DSHVHBCW.js";
 import "../chunk-E5CHP6L3.js";
 import "../chunk-5TYETIDF.js";
-import "../chunk-JLKMQSTU.js";
+import "../chunk-IPJ5DASU.js";
 import "../chunk-MOP3GRA2.js";
 import "../chunk-NEHBGWHK.js";
 import "../chunk-WREUBNLW.js";
 import "../chunk-X6LTYNW4.js";
 import "../chunk-YYYZFR4S.js";
-import "../chunk-Y2N5CHJ2.js";
+import "../chunk-AC2IOJRH.js";
 import "../chunk-MGZHSGCH.js";
 import "../chunk-NACMWU6D.js";
 import {
@@ -245,8 +245,38 @@ var pendingDecision = {
     lowest: nullableNum,
     score_state: { type: "string", enum: ["rated", "unrated", "mismatch"] },
     waits: nullableText,
+    waits_reason: optionalText,
     readable: flag
   }
+};
+var ratingDecision = {
+  type: "object",
+  required: needs()([
+    "id",
+    "category",
+    "question",
+    "at",
+    "file",
+    "lowest",
+    "score_state",
+    "waits",
+    "readable",
+    "step",
+    "retry"
+  ]),
+  properties: {
+    ...pendingDecision.properties,
+    step: {
+      type: "string",
+      enum: ["earlier-answers", "assessor", "improver", "adjudicator", "auto"]
+    },
+    retry: nullableNum
+  }
+};
+var notRecordedChoice = {
+  type: "object",
+  required: needs()(["key", "text", "place", "next"]),
+  properties: { key: text, text, place: text, next: nullableText }
 };
 var resolvedDecision = {
   type: "object",
@@ -266,13 +296,14 @@ var resolvedDecision = {
     id: text,
     question: text,
     chosen: text,
-    who: { type: "string", enum: ["ai", "human", "recorded"] },
+    who: { type: "string", enum: ["ai", "human", "recorded", "earlier"] },
     at: text,
     lowest: nullableNum,
     score_state: { type: "string", enum: ["rated", "unrated", "mismatch"] },
     review: nullableText,
     file: text,
-    readable: flag
+    readable: flag,
+    early_unproven: optionalFlag
   }
 };
 var table = {
@@ -1116,7 +1147,10 @@ var HUD_SNAPSHOT_JSON_SCHEMA = {
         pending: { type: "array", items: pendingDecision },
         resolved: num,
         resolved_rows: { type: "array", items: resolvedDecision },
-        elsewhere: num
+        elsewhere: num,
+        rating: { type: "array", items: ratingDecision, nullable: true },
+        not_recorded: { type: "array", items: notRecordedChoice, nullable: true },
+        no_choices: optionalFlag
       }
     },
     questions: orNull({
